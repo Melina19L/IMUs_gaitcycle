@@ -35,10 +35,14 @@ BHAPTICS_APP_ID = "6b016c4d1d8644a2bd99b9dd"
 BHAPTICS_API_KEY = "6b016c4d1d8644a2bd99b9dd"
 
 # Sleeve configuration (independent of the user)
+# Position 1 = TactSleeve (Left), 2 = TactSleeve (Right) in the bHaptics SDK.
 LEFT_SLEEVE_POSITION = 1
 RIGHT_SLEEVE_POSITION = 2
-LEFT_DEVICE_INDEX = 1
-RIGHT_DEVICE_INDEX = 2
+# Device index as set in bHaptics Player. -1 (Player default) = any sleeve at that
+# position. Only set 1 / 2 here if you also set those indices in bHaptics Player,
+# otherwise the commands are accepted but no sleeve vibrates.
+LEFT_DEVICE_INDEX = -1
+RIGHT_DEVICE_INDEX = -1
 MOTORS_PER_SLEEVE = 3
 
 MODES = ("asynchronous", "synchronous")
@@ -172,6 +176,22 @@ class HapticSleeveController(QObject):
             # coarse sleep, then yield in the last ~2 ms for precise onset
             await asyncio.sleep(min(remaining - 0.002, 0.05) if remaining > 0.003 else 0)
 
+    async def _log_devices(self, bh) -> None:
+        """Log which sleeves bHaptics Player reports, to diagnose silent cues."""
+        try:
+            for side, (pos, _idx) in _SIDES.items():
+                ok = await bh.is_bhaptics_device_connected(pos)
+                self.status.emit(f"Haptic: {side} sleeve (position {pos}) connected: {ok}")
+        except Exception as e:
+            self.status.emit(f"Haptic: could not check sleeve connection ({e})")
+        try:
+            info = bh.get_device_info_json()
+            if asyncio.iscoroutine(info):
+                info = await info
+            self.status.emit(f"Haptic: devices seen by bHaptics Player: {info}")
+        except Exception as e:
+            self.status.emit(f"Haptic: could not read device info ({e})")
+
     async def _run(self, p: dict) -> None:
         try:
             import bhaptics_python as bh
@@ -181,6 +201,8 @@ class HapticSleeveController(QObject):
         self.status.emit("Haptic: connecting to bHaptics Player...")
         if not await bh.registry_and_initialize(BHAPTICS_APP_ID, BHAPTICS_API_KEY, ""):
             raise RuntimeError("bHaptics initialization failed (is bHaptics Player running?)")
+        await asyncio.sleep(0.5)  # give the Player a moment after registration
+        await self._log_devices(bh)
 
         session = {**p, "start_lsl": pylsl.local_clock(), "start_unix": time.time(),
                    "stop_lsl": None, "stop_unix": None}
