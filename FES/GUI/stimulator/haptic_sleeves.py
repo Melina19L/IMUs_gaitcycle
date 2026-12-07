@@ -87,9 +87,7 @@ class HapticSleeveController(QObject):
         self._events = {k: [] for k in _EVENT_FIELDS}
         self._sessions: list[dict] = []
 
-    # ------------------------------------------------------------------
-    # Public API (call from the GUI thread)
-    # ------------------------------------------------------------------
+
     def is_running(self) -> bool:
         return self._thread is not None and self._thread.is_alive()
 
