@@ -1,0 +1,89 @@
+{
+  "session_info": {
+    "subject_id": "FOG_002",
+    "condition": "",
+    "protocol_name": "MAPP",
+    "session_number": "002",
+    "start_time": "2026-03-16T14:46:19.678207",
+    "end_time": "2026-03-16T15:12:33.053812",
+    "duration": 1573.3727721001487
+  },
+  "tasks": [
+    {
+      "task_name": "Obstacles",
+      "repetition_number": null,
+      "duration": 1152.3068989999592,
+      "duration_ms": 1147416,
+      "num_events": 0,
+      "start_time": "2026-03-16T14:46:45.509197",
+      "end_time": "2026-03-16T15:06:04.557178",
+      "task_folder": "C:/Users/tnema/Desktop/WP1 - Interfaces/Data\\FOG_002\\MAPP\\Obstacles_1",
+      "h5_file": "C:/Users/tnema/Desktop/WP1 - Interfaces/Data\\FOG_002\\MAPP\\Obstacles_1\\recording_data.h5",
+      "metadata": {
+        "description": "Zig Zag and Obstacle circuit",
+        "expected_repetitions": 10,
+        "attempt_number": 1
+      },
+      "selected_lsl_streams": [
+        "WaveX_EMG",
+        "EmotiBit",
+        "WIMU_MK3",
+        "eegoSports 000313",
+        "WaveX_IMU"
+      ],
+      "selected_cameras": [
+        1,
+        2
+      ],
+      "final_camera_frames": {
+        "2": 34241,
+        "0": -1,
+        "1": 34226
+      },
+      "workflow_repetitions": {
+        "workflow-1768219781419-nrt4brzbm": 5,
+        "workflow-1768219801339-2lstkgxst": 5
+      }
+    },
+    {
+      "task_name": "Stop Task",
+      "repetition_number": null,
+      "duration": 272.811910700053,
+      "duration_ms": 264088,
+      "num_events": 0,
+      "start_time": "2026-03-16T15:07:18.328614",
+      "end_time": "2026-03-16T15:11:55.756313",
+      "task_folder": "C:/Users/tnema/Desktop/WP1 - Interfaces/Data\\FOG_002\\MAPP\\Stop Task_1",
+      "h5_file": "C:/Users/tnema/Desktop/WP1 - Interfaces/Data\\FOG_002\\MAPP\\Stop Task_1\\recording_data.h5",
+      "metadata": {
+        "description": "Person has to do commanded tasks or voluntary stops",
+        "expected_repetitions": 3,
+        "attempt_number": 1
+      },
+      "selected_lsl_streams": [
+        "WaveX_EMG",
+        "EmotiBit",
+        "WIMU_MK3",
+        "eegoSports 000313",
+        "WaveX_IMU"
+      ],
+      "selected_cameras": [
+        1,
+        2
+      ],
+      "final_camera_frames": {
+        "2": 7875,
+        "0": -1,
+        "1": 7864
+      },
+      "workflow_repetitions": {
+        "workflow-1767701981291-qw0qwpdlz": 5
+      }
+    }
+  ],
+  "statistics": {
+    "total_tasks": 2,
+    "total_duration": 1573.3727721001487,
+    "total_events": 81
+  }
+}

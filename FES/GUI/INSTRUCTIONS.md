@@ -218,6 +218,11 @@ are stock PyDracula template — the project work is the page content and wiring
   - `stimulator_parameters.py` — the 8-channel configuration.
   - `ComPortFunc.py` — the low-level serial protocol to the stimulator.
   - `experiment_handler.py` — picks the stimulation mode and wires it to the GUI.
+  - `haptic_sleeves.py` — `HapticSleeveController`: bHaptics TactSleeve cueing
+    (asynchronous = alternating L/R, synchronous = both) in its own asyncio
+    thread; logs each cue with `pylsl.local_clock()` and saves `<base>_haptic.pkl`
+    (Page 10 box built by `setup_page10_haptic_panel`, saved by
+    `MainWindow._save_haptic_pkl_after_test`). Windows only.
 - **`gui/`** — the interface:
   - `uis/windows/main_window/setup_main_window.py` — builds every page's content
     and logic (the biggest file).

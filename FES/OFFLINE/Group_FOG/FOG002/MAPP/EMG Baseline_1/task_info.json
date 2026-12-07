@@ -1,0 +1,19 @@
+{
+  "task_name": "EMG Baseline",
+  "repetition_number": null,
+  "metadata": {
+    "description": "Baseline Recordings for the Cometa EMG system",
+    "expected_repetitions": 1,
+    "attempt_number": 1
+  },
+  "start_time": "2026-03-16T13:53:42.358736",
+  "start_timestamp": 1206160.8075629,
+  "selected_lsl_streams": [
+    "WaveX_EMG",
+    "WaveX_IMU"
+  ],
+  "selected_cameras": [
+    1,
+    2
+  ]
+}

@@ -1,0 +1,7 @@
+import sys
+sys.path.insert(0, "/Users/melinalasfargues/Desktop/GitHub/IMUs_gaitcycle/FES/subjects/VICON")
+import pickle
+
+with open("trial1sorosh_plot.pkl", "rb") as f:
+    data = pickle.load(f)
+    print(data)

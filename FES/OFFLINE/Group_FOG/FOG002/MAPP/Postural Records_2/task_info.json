@@ -1,0 +1,22 @@
+{
+  "task_name": "Postural Records",
+  "repetition_number": 2,
+  "metadata": {
+    "description": "Baseline Recordings without moving",
+    "expected_repetitions": 1,
+    "attempt_number": 2
+  },
+  "start_time": "2026-03-16T14:01:12.973296",
+  "start_timestamp": 1206611.4219155,
+  "selected_lsl_streams": [
+    "WaveX_EMG",
+    "EmotiBit",
+    "WIMU_MK3",
+    "eegoSports 000313",
+    "WaveX_IMU"
+  ],
+  "selected_cameras": [
+    1,
+    2
+  ]
+}

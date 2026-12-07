@@ -32,12 +32,12 @@ PLOT_FS = 20.0                          # Hz, decimated rate for full-duration p
 
 # ELAN (.eaf) annotation files. Time values (ms) are aligned to the same video
 # t=0 as our T0 (verified: EAF FOG tier matches the scored FOG seconds).
-_EAF = ("/Users/chiaracazzoli/Library/CloudStorage/OneDrive-epfl.ch/"
-        "File di Daniel Leal - ")
+# Reuses the same local data folder set up for FES/OFFLINE/config.py.
+_EAF = "/Users/melinalasfargues/Desktop/GitHub/IMUs_gaitcycle/FES/OFFLINE/Group_FOG/"
 EAF_PATH = {
-    "FOG002": _EAF + "FOG002/task_narrowCorridor_FOG002.eaf",
-    "FOG004": _EAF + "FOG004/task_narrowCorridor_FOG004.eaf",
-    "FOG006": _EAF + "FOG006/task_narrowcorridor_FOG006.eaf",
+    "FOG002": _EAF + "FOG002/MAPP/Narrow Corridor_1/task_narrowCorridor_FOG002.eaf",
+    "FOG004": _EAF + "FOG004/MAPP/Narrow Corridor_1/task_narrowCorridor_FOG004.eaf",
+    "FOG006": _EAF + "FOG006/MAPP/Narrow Corridor_1/task_narrowcorridor_FOG006.eaf",
 }
 # annotation value -> (band color, alpha, legend label)
 BAND_STYLE = [

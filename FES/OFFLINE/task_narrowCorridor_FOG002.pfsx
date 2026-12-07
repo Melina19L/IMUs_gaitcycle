@@ -1,0 +1,769 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<preferences version="1.1"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.mpi.nl/tools/elan/Prefs_v1.1.xsd">
+    <pref key="FrameSize">
+        <Object class="java.awt.Dimension">1512,887</Object>
+    </pref>
+    <prefList key="SegmentationViewer.TierOrder">
+        <String>Task</String>
+        <String>FOG</String>
+        <String>Manifestation</String>
+        <String>Core</String>
+        <String>Festination</String>
+        <String>Notes</String>
+        <String>Gait cycle</String>
+    </prefList>
+    <pref key="LayoutManager.VisibleMultiTierViewer">
+        <String>mpi.eudico.client.annotator.viewer.TimeLineViewer</String>
+    </pref>
+    <pref key="GridViewer.MultiTierMode">
+        <Boolean>false</Boolean>
+    </pref>
+    <prefList key="Interlinear.VisibleTiers">
+        <String>Task</String>
+        <String>FOG</String>
+    </prefList>
+    <pref key="TimeLineViewer.EditBoxAlwaysInView">
+        <Boolean>false</Boolean>
+    </pref>
+    <pref key="TokenizeDialog.DestTier">
+        <String>Task</String>
+    </pref>
+    <prefList key="ExportTabDialog.TierOrder">
+        <String>Manifestations</String>
+        <String>Task</String>
+        <String>Notes</String>
+        <String>Core</String>
+        <String>FOG</String>
+    </prefList>
+    <pref key="LayoutManager.CurrentMode">
+        <Int>3</Int>
+    </pref>
+    <prefGroup key="TierFonts"/>
+    <prefGroup key="CV.ML.Prefs">
+        <prefGroup key="">
+            <prefGroup key="cveid_7294af27-3d5d-4da8-bd5e-dcdbbbe49d4e">
+                <pref key="Color">
+                    <Object class="java.awt.Color">102,0,51</Object>
+                </pref>
+                <pref key="KeyCode">
+                    <Int>67</Int>
+                </pref>
+            </prefGroup>
+        </prefGroup>
+        <prefGroup key="Task">
+            <prefGroup key="cveid_ba1315b1-5800-4bf6-a72d-f134c86f868f">
+                <pref key="Color">
+                    <Object class="java.awt.Color">101,255,255</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_2b8b8d01-069b-4e54-a487-d8052dc33f1b">
+                <pref key="Color">
+                    <Object class="java.awt.Color">102,51,255</Object>
+                </pref>
+                <pref key="KeyCode">
+                    <Int>82</Int>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_0f1b8c19-31ef-478f-93dc-3ccb877fbdbf">
+                <pref key="Color">
+                    <Object class="java.awt.Color">153,255,153</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_a483a9e6-f703-4f2a-8e7f-e397cc2328f1">
+                <pref key="Color">
+                    <Object class="java.awt.Color">32,255,255</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_04b35283-55cf-4cd8-9078-237693af53d6">
+                <pref key="Color">
+                    <Object class="java.awt.Color">47,134,53</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_9057e937-8c07-4b07-b01a-9aa7bbed5bd0">
+                <pref key="Color">
+                    <Object class="java.awt.Color">51,255,102</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_46de8449-3d4b-482c-bce2-f12f428e9cfc">
+                <pref key="Color">
+                    <Object class="java.awt.Color">153,102,255</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_42dd1481-3ece-4542-8520-dba34053bb17">
+                <pref key="Color">
+                    <Object class="java.awt.Color">51,255,102</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_515d332f-fcfa-4ad7-bd49-406e48378a43">
+                <pref key="Color">
+                    <Object class="java.awt.Color">0,102,0</Object>
+                </pref>
+                <pref key="KeyCode">
+                    <Int>81</Int>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_b95a6393-c9b0-4bf4-b27c-947fdb1c1f95">
+                <pref key="Color">
+                    <Object class="java.awt.Color">44,139,1</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_db624f18-f70f-412b-a80e-d43c0a49378d">
+                <pref key="Color">
+                    <Object class="java.awt.Color">51,255,102</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_14b89c96-497a-4bb9-b431-9a42bd26d852">
+                <pref key="Color">
+                    <Object class="java.awt.Color">204,255,204</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_ab5b7aaf-6407-453d-9d05-55b07f50fcc0">
+                <pref key="Color">
+                    <Object class="java.awt.Color">153,255,255</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_2ad57b64-1022-47f7-b2a8-e3977707d377">
+                <pref key="Color">
+                    <Object class="java.awt.Color">0,102,0</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_1b6930df-1bf8-4a71-8cc1-a99268914ee2">
+                <pref key="Color">
+                    <Object class="java.awt.Color">153,255,153</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_6337f35a-1baa-4a90-8d4e-16a719135675">
+                <pref key="Color">
+                    <Object class="java.awt.Color">153,255,153</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_986deaab-582f-46d2-9751-155bfb179d21">
+                <pref key="Color">
+                    <Object class="java.awt.Color">0,0,255</Object>
+                </pref>
+                <pref key="KeyCode">
+                    <Int>69</Int>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_56dfba9b-1075-4304-8f59-712a404ef9f3">
+                <pref key="Color">
+                    <Object class="java.awt.Color">204,255,204</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_b0a0aad3-193e-4fff-8d66-4fe5178c1da0">
+                <pref key="Color">
+                    <Object class="java.awt.Color">153,153,255</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_36cb5322-42b2-4b3b-a151-d98fc326ccb0">
+                <pref key="Color">
+                    <Object class="java.awt.Color">102,102,102</Object>
+                </pref>
+                <pref key="KeyCode">
+                    <Int>88</Int>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_142648ab-165e-40e8-bbf9-b973e99ff8cb">
+                <pref key="Color">
+                    <Object class="java.awt.Color">102,153,0</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_5483081f-f647-4496-85ad-8eba67e99734">
+                <pref key="Color">
+                    <Object class="java.awt.Color">102,255,153</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_4f66efcb-6c89-4d47-9aad-9e12332ba3fb">
+                <pref key="Color">
+                    <Object class="java.awt.Color">204,255,204</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_1552adf2-7955-44dc-a6bb-f0551b705208">
+                <pref key="Color">
+                    <Object class="java.awt.Color">0,252,255</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_3fbebd51-a1ee-43de-9d71-291237a4ff75">
+                <pref key="Color">
+                    <Object class="java.awt.Color">102,255,102</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_c6d311d3-fbe4-4452-9493-a5cb42b72561">
+                <pref key="Color">
+                    <Object class="java.awt.Color">102,255,102</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_e3136603-0962-4a0c-9997-24d780853f7e">
+                <pref key="Color">
+                    <Object class="java.awt.Color">204,0,51</Object>
+                </pref>
+                <pref key="KeyCode">
+                    <Int>89</Int>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_54506338-d486-4f47-bb40-d128f23a77cf">
+                <pref key="Color">
+                    <Object class="java.awt.Color">102,255,102</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_b29c07d3-24f0-4ce0-a70f-733d388427ec">
+                <pref key="Color">
+                    <Object class="java.awt.Color">51,255,102</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_79d84433-47a6-41a5-b80e-54b5bf97bd34">
+                <pref key="Color">
+                    <Object class="java.awt.Color">3,219,3</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_6a183517-a045-4bb9-bee5-8dd0ee0bf558">
+                <pref key="Color">
+                    <Object class="java.awt.Color">255,153,0</Object>
+                </pref>
+                <pref key="KeyCode">
+                    <Int>65</Int>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_2b0dcc76-e569-435b-aef9-ac4c4d8b04f0">
+                <pref key="Color">
+                    <Object class="java.awt.Color">255,255,51</Object>
+                </pref>
+                <pref key="KeyCode">
+                    <Int>68</Int>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_ce338a30-2bae-4bf8-af50-85d9019baadd">
+                <pref key="Color">
+                    <Object class="java.awt.Color">51,255,102</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_4d79bba0-2e15-4b54-bb18-9261ae2dbce2">
+                <pref key="Color">
+                    <Object class="java.awt.Color">0,225,0</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_7df8124d-d743-4c1d-a0c3-32d997125674">
+                <pref key="Color">
+                    <Object class="java.awt.Color">0,214,0</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_ce9b055e-8b23-4f83-b707-ec9f9c19ef71">
+                <pref key="Color">
+                    <Object class="java.awt.Color">0,204,0</Object>
+                </pref>
+                <pref key="KeyCode">
+                    <Int>87</Int>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_99333918-ed77-4c35-aa47-696e49e5bba0">
+                <pref key="Color">
+                    <Object class="java.awt.Color">140,255,255</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_a2c4890a-89de-47ae-8eda-33e6bb00c926">
+                <pref key="Color">
+                    <Object class="java.awt.Color">153,255,153</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_af375b23-223f-492e-95d8-84106e97fe4b">
+                <pref key="Color">
+                    <Object class="java.awt.Color">0,210,0</Object>
+                </pref>
+            </prefGroup>
+        </prefGroup>
+        <prefGroup key="Manifestation">
+            <prefGroup key="cveid_538a247e-ae04-4dda-9abb-e2a98dc663a7">
+                <pref key="Color">
+                    <Object class="java.awt.Color">255,82,16</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_ecadfac1-efb5-44a1-acfe-118f4bc4834b">
+                <pref key="Color">
+                    <Object class="java.awt.Color">61,184,249</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_bfe0a17a-ad33-48a1-a335-88702447e631">
+                <pref key="Color">
+                    <Object class="java.awt.Color">204,204,0</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_f3446fa2-860c-466e-8ec7-51a22d2aca37">
+                <pref key="Color">
+                    <Object class="java.awt.Color">27,110,217</Object>
+                </pref>
+            </prefGroup>
+        </prefGroup>
+        <prefGroup key="First_Intention">
+            <prefGroup key="cveid_cde90660-b80b-4289-8291-1e196b07e52e">
+                <pref key="Color">
+                    <Object class="java.awt.Color">0,255,0</Object>
+                </pref>
+            </prefGroup>
+        </prefGroup>
+        <prefGroup key="Festination">
+            <prefGroup key="cveid_44cf1c78-09ff-43cd-9179-09bdfff89625">
+                <pref key="Color">
+                    <Object class="java.awt.Color">0,153,153</Object>
+                </pref>
+                <pref key="KeyCode">
+                    <Int>80</Int>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_8de7a1ef-b534-4e2f-9292-f1bf6212bcc9">
+                <pref key="Color">
+                    <Object class="java.awt.Color">255,102,0</Object>
+                </pref>
+                <pref key="KeyCode">
+                    <Int>70</Int>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_2cc95405-4f4e-4df2-96c4-311b7b6ab563">
+                <pref key="Color">
+                    <Object class="java.awt.Color">0,204,153</Object>
+                </pref>
+                <pref key="KeyCode">
+                    <Int>82</Int>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_20a9ed1d-9f4a-4d8c-bb15-f30ed05c4615">
+                <pref key="Color">
+                    <Object class="java.awt.Color">153,153,0</Object>
+                </pref>
+                <pref key="KeyCode">
+                    <Int>76</Int>
+                </pref>
+            </prefGroup>
+        </prefGroup>
+        <prefGroup key="Triggers">
+            <prefGroup key="cveid_62b62c46-ec11-479d-a73f-1d13aa30ea66">
+                <pref key="Color">
+                    <Object class="java.awt.Color">93,71,125</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_a1d68081-2212-4f47-9948-bbc088eb17fc">
+                <pref key="Color">
+                    <Object class="java.awt.Color">102,0,102</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_3a19f13f-c530-49cf-9229-89fefe9bdd16">
+                <pref key="Color">
+                    <Object class="java.awt.Color">153,0,204</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_2d33b955-144f-4bbf-8832-ca7942d5b89c">
+                <pref key="Color">
+                    <Object class="java.awt.Color">139,0,255</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_857aac40-5a86-4fe1-a21e-80efda870813">
+                <pref key="Color">
+                    <Object class="java.awt.Color">242,0,255</Object>
+                </pref>
+            </prefGroup>
+        </prefGroup>
+        <prefGroup key="Gait cycle">
+            <prefGroup key="cveid_0136118b-e5f6-4e11-8b7b-8763a88476e0">
+                <pref key="KeyCode">
+                    <Int>82</Int>
+                </pref>
+                <pref key="Color">
+                    <Object class="java.awt.Color">204,204,255</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_ab4054bd-f930-40da-b58f-6a076b3268ac">
+                <pref key="KeyCode">
+                    <Int>76</Int>
+                </pref>
+                <pref key="Color">
+                    <Object class="java.awt.Color">255,204,204</Object>
+                </pref>
+            </prefGroup>
+        </prefGroup>
+        <prefGroup key="Calibration">
+            <prefGroup key="cveid_dc206d32-19e8-432d-92d9-ecfa2fff9a84">
+                <pref key="Color">
+                    <Object class="java.awt.Color">204,204,0</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_c06f2a9f-99de-4617-b12b-38c377ae6597">
+                <pref key="Color">
+                    <Object class="java.awt.Color">8,7,0</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_589433ca-8dfe-4b4e-8e10-72b1ae1e30e2">
+                <pref key="Color">
+                    <Object class="java.awt.Color">0,10,24</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_9f1ce716-c1ea-45c7-baa1-1b4a35161559">
+                <pref key="Color">
+                    <Object class="java.awt.Color">51,51,51</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_1fc994f7-50c5-4d46-8b36-4be2dae240eb">
+                <pref key="Color">
+                    <Object class="java.awt.Color">51,204,0</Object>
+                </pref>
+            </prefGroup>
+        </prefGroup>
+        <prefGroup key="Not_visible">
+            <prefGroup key="cveid_c0e918fe-3b7a-460a-a6f6-c474066713c8">
+                <pref key="Color">
+                    <Object class="java.awt.Color">246,20,20</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_665e1d71-32ef-452d-a755-2642b3b54bc3">
+                <pref key="Color">
+                    <Object class="java.awt.Color">255,0,0</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_ad752cf6-bc4a-4b45-aa64-fb37758e63f0">
+                <pref key="Color">
+                    <Object class="java.awt.Color">255,0,0</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_911ee080-a4a5-4480-b050-126740a893a3">
+                <pref key="Color">
+                    <Object class="java.awt.Color">255,0,0</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_a34fff4e-19db-47ff-9189-eacc2a01619b">
+                <pref key="Color">
+                    <Object class="java.awt.Color">255,0,0</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_9bcf0640-69ac-4785-a2e2-838ca5e2f2ce">
+                <pref key="Color">
+                    <Object class="java.awt.Color">255,0,0</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_c456189d-1a83-42a7-8738-d8ac6aec41af">
+                <pref key="Color">
+                    <Object class="java.awt.Color">250,0,0</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_524aefdc-daae-43d1-8b12-a60c6c75db7b">
+                <pref key="Color">
+                    <Object class="java.awt.Color">250,0,0</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_4f4de925-55eb-45e5-b9f4-1c1ec987911b">
+                <pref key="Color">
+                    <Object class="java.awt.Color">255,0,0</Object>
+                </pref>
+            </prefGroup>
+        </prefGroup>
+        <prefGroup key="Motor_situation">
+            <prefGroup key="cveid_df3c3863-9bb2-4c98-9685-2683f224c625">
+                <pref key="Color">
+                    <Object class="java.awt.Color">255,171,0</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_c61300aa-829d-493b-a920-318183b32819">
+                <pref key="Color">
+                    <Object class="java.awt.Color">255,108,39</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_d22334b2-a02b-4380-a35b-0242f913f8b6">
+                <pref key="Color">
+                    <Object class="java.awt.Color">204,204,0</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_44f10d06-62a3-458e-9a48-2f3109369cd8">
+                <pref key="Color">
+                    <Object class="java.awt.Color">153,51,0</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_34498fdb-6373-4c4a-b18b-32749815817d">
+                <pref key="Color">
+                    <Object class="java.awt.Color">102,102,0</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_fe7d26cf-36a7-46ac-9e8f-ffeee948d7c0">
+                <pref key="Color">
+                    <Object class="java.awt.Color">255,255,51</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_17967791-cd19-496e-bc1d-7c96cbc0b79e">
+                <pref key="Color">
+                    <Object class="java.awt.Color">255,153,51</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_a8da52b9-e1ec-4522-88f7-f5f55ab9a90d">
+                <pref key="Color">
+                    <Object class="java.awt.Color">255,204,102</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_89a17df2-c9e6-48c9-a0a8-56c782dcb611">
+                <pref key="Color">
+                    <Object class="java.awt.Color">153,102,0</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_133dd612-360f-450e-9167-d24f2ce356d0">
+                <pref key="Color">
+                    <Object class="java.awt.Color">255,102,0</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_1e147962-5d9c-4a81-bfcc-7342437e2822">
+                <pref key="Color">
+                    <Object class="java.awt.Color">255,208,106</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_86fdda8f-fe24-4ad9-ac24-1a8330b0fd6c">
+                <pref key="Color">
+                    <Object class="java.awt.Color">255,128,5</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_fe8d2c04-2a29-4bae-b687-473348a3ff6d">
+                <pref key="Color">
+                    <Object class="java.awt.Color">255,255,204</Object>
+                </pref>
+            </prefGroup>
+        </prefGroup>
+        <prefGroup key="Kinetic_type">
+            <prefGroup key="cveid_8e9c0cda-516a-4bfe-9d39-8bb6e57a39b6">
+                <pref key="Color">
+                    <Object class="java.awt.Color">250,67,92</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_eb5fed48-48c5-44a7-b6f4-0d8fc1023c05">
+                <pref key="Color">
+                    <Object class="java.awt.Color">38,213,241</Object>
+                </pref>
+            </prefGroup>
+        </prefGroup>
+        <prefGroup key="Other">
+            <prefGroup key="cveid_e97429db-6c8c-4ce6-b222-6f64e56f329c">
+                <pref key="Color">
+                    <Object class="java.awt.Color">26,255,193</Object>
+                </pref>
+            </prefGroup>
+            <prefGroup key="cveid_5aab5f14-31f3-4d64-adde-a746e152873d">
+                <pref key="Color">
+                    <Object class="java.awt.Color">45,183,23</Object>
+                </pref>
+            </prefGroup>
+        </prefGroup>
+        <prefGroup key="FOG">
+            <prefGroup key="cveid_8a91d87b-a8ee-4a51-98de-de121da3b107">
+                <pref key="Color">
+                    <Object class="java.awt.Color">0,0,153</Object>
+                </pref>
+                <pref key="KeyCode">
+                    <Int>70</Int>
+                </pref>
+            </prefGroup>
+        </prefGroup>
+    </prefGroup>
+    <pref key="FrameLocation">
+        <Object class="java.awt.Point">0,33</Object>
+    </pref>
+    <pref key="TimeLineViewer.ZoomLevel">
+        <Float>162.99997</Float>
+    </pref>
+    <pref key="SelectionBeginTime">
+        <Long>0</Long>
+    </pref>
+    <prefList key="MultiTierViewer.HiddenTiers"/>
+    <prefList key="Interlinear.TierOrder">
+        <String>Task</String>
+        <String>FOG</String>
+    </prefList>
+    <pref key="MediaControlRate">
+        <Float>0.8</Float>
+    </pref>
+    <pref key="TimeScaleBeginTime">
+        <Long>0</Long>
+    </pref>
+    <pref key="MediaTime">
+        <Long>0</Long>
+    </pref>
+    <prefList key="MultiTierViewer.TierOrder">
+        <String>Task</String>
+        <String>FOG</String>
+        <String>Manifestation</String>
+        <String>Core</String>
+        <String>Festination</String>
+        <String>Notes</String>
+        <String>Gait cycle</String>
+    </prefList>
+    <prefGroup key="TierColors">
+        <pref key="Task">
+            <Object class="java.awt.Color">0,102,0</Object>
+        </pref>
+        <pref key="Manifestation">
+            <Object class="java.awt.Color">0,102,255</Object>
+        </pref>
+        <pref key="Festination">
+            <Object class="java.awt.Color">90,160,160</Object>
+        </pref>
+        <pref key="Gait cycle">
+            <Object class="java.awt.Color">0,0,90</Object>
+        </pref>
+        <pref key="Notes">
+            <Object class="java.awt.Color">0,0,0</Object>
+        </pref>
+        <pref key="Core">
+            <Object class="java.awt.Color">102,0,102</Object>
+        </pref>
+        <pref key="FOG">
+            <Object class="java.awt.Color">0,0,102</Object>
+        </pref>
+    </prefGroup>
+    <prefGroup key="TierHighlightColors"/>
+    <pref key="LayoutManager.SplitPaneDividerLocation">
+        <Int>0</Int>
+    </pref>
+    <pref key="TimeLineViewer.HorizontalScrollBarVisible">
+        <Boolean>false</Boolean>
+    </pref>
+    <pref key="TimeLineViewer.ActiveAnnotationBold">
+        <Boolean>true</Boolean>
+    </pref>
+    <pref key="LayoutManager.SelectedTabIndex">
+        <Int>7</Int>
+    </pref>
+    <pref key="SegmentationViewer.ZoomLevel">
+        <Float>162.0</Float>
+    </pref>
+    <pref key="Interlinear.SelectTiersMode">
+        <String>ShowTiers</String>
+    </pref>
+    <pref key="TimeLineViewer.FontSize">
+        <Int>12</Int>
+    </pref>
+    <pref key="MultiTierViewer.ActiveTierName">
+        <String>Gait cycle</String>
+    </pref>
+    <pref key="TimeLineViewer.TickerMode">
+        <Boolean>false</Boolean>
+    </pref>
+    <pref key="LayoutManager.MediaAreaHeight">
+        <Int>234</Int>
+    </pref>
+    <pref key="SelectionEndTime">
+        <Long>0</Long>
+    </pref>
+    <pref key="ExportTabDialog.SelectTiersMode">
+        <String>Tier</String>
+    </pref>
+    <prefGroup key="CommentViewer.Columns">
+        <pref key="Acteur">
+            <Int>75</Int>
+        </pref>
+        <pref key="Date de modification">
+            <Int>75</Int>
+        </pref>
+        <pref key="Initiales">
+            <Int>75</Int>
+        </pref>
+        <pref key="Commentaire">
+            <Int>75</Int>
+        </pref>
+        <pref key="Start Time">
+            <Int>75</Int>
+        </pref>
+        <pref key="Destinataire">
+            <Int>75</Int>
+        </pref>
+        <pref key="Expéditeur">
+            <Int>75</Int>
+        </pref>
+        <pref key="Date de création">
+            <Int>75</Int>
+        </pref>
+        <pref key="Thread">
+            <Int>75</Int>
+        </pref>
+        <pref key="End Time">
+            <Int>75</Int>
+        </pref>
+    </prefGroup>
+    <prefList key="ExportTabDialog.selectedTiers">
+        <String>Manifestations</String>
+        <String>Task</String>
+        <String>Notes</String>
+        <String>Core</String>
+        <String>FOG</String>
+    </prefList>
+    <pref key="SegmentationViewer.ActiveTier">
+        <String>Gait cycle</String>
+    </pref>
+    <prefList key="CommentViewer.Columns.Order">
+        <String>Thread</String>
+        <String>Start Time</String>
+        <String>End Time</String>
+        <String>Acteur</String>
+        <String>Initiales</String>
+        <String>Commentaire</String>
+        <String>Expéditeur</String>
+        <String>Destinataire</String>
+        <String>Date de création</String>
+        <String>Date de modification</String>
+    </prefList>
+    <pref key="ActiveRecognizerName">
+        <String>BAS - WebMAUS Basic</String>
+    </pref>
+    <pref key="MediaControlVolume">
+        <Float>1.0</Float>
+    </pref>
+    <pref key="GridViewer.MultiTierMode.Subdivision">
+        <Boolean>true</Boolean>
+    </pref>
+    <pref key="Interlinear.SelectionOnly">
+        <Boolean>false</Boolean>
+    </pref>
+    <pref key="TimeLineViewer.ZoomSliderVisible">
+        <Boolean>false</Boolean>
+    </pref>
+    <pref key="SubTitleViewer.TierName-1">
+        <String>Task</String>
+    </pref>
+    <prefGroup key="AAM-LR Phone level audio segmentation">
+        <pref key="base_url">
+            <String>http://lux17.mpi.nl/aamlr/</String>
+        </pref>
+    </prefGroup>
+    <pref key="TokenizeDialog.SourceTier">
+        <String>Task</String>
+    </pref>
+    <pref key="AspectRatio(file:///L:/GBW-0103_eNRGy/0004_Parkinson_Lab/2. Team member folders/1. Moran Gilat/2. Research/3. IC-FOG/Workgroup_1/3. Videos/2. Selection/1_Av_314_Tug3m_vl.MP4)">
+        <Float>1.78</Float>
+    </pref>
+    <prefGroup key="BAS - WebMAUS Basic">
+        <pref key="LANGUAGE">
+            <String>deu-DE</String>
+        </pref>
+        <prefGroup key="TierUrl"/>
+        <pref key="SignalParamName">
+            <String>SIGNAL</String>
+        </pref>
+        <pref key="ServiceName">
+            <String>runMAUSBasic</String>
+        </pref>
+        <pref key="TextParamName">
+            <String>TEXT</String>
+        </pref>
+    </prefGroup>
+    <prefList key="CommentViewer.Columns.Hidden"/>
+    <prefGroup key="Interlinear.FontSizes">
+        <pref key="Task-TC">
+            <Int>10</Int>
+        </pref>
+        <pref key="Task">
+            <Int>12</Int>
+        </pref>
+        <pref key="FOG-TC">
+            <Int>10</Int>
+        </pref>
+        <pref key="FOG">
+            <Int>12</Int>
+        </pref>
+    </prefGroup>
+    <prefList key="ExportTabDialog.HiddenTiers"/>
+    <pref key="SegmentationManager.SelectedTabIndex">
+        <Int>0</Int>
+    </pref>
+    <prefList key="SegmentationViewer.HiddenTiers"/>
+</preferences>

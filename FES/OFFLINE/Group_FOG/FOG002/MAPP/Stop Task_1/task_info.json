@@ -1,0 +1,22 @@
+{
+  "task_name": "Stop Task",
+  "repetition_number": null,
+  "metadata": {
+    "description": "Person has to do commanded tasks or voluntary stops",
+    "expected_repetitions": 3,
+    "attempt_number": 1
+  },
+  "start_time": "2026-03-16T15:07:18.330119",
+  "start_timestamp": 1210576.7786402,
+  "selected_lsl_streams": [
+    "WaveX_EMG",
+    "EmotiBit",
+    "WIMU_MK3",
+    "eegoSports 000313",
+    "WaveX_IMU"
+  ],
+  "selected_cameras": [
+    1,
+    2
+  ]
+}

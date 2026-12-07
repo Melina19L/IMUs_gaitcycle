@@ -71,6 +71,7 @@ class MainWindow(QMainWindow):
         self.experiment_handler.starting_experiment.connect(self.start_timer)
         self.experiment_handler.finished.connect(self.show_results)
         self.experiment_handler.finished.connect(self._save_plot_pkl_after_test)
+        self.experiment_handler.finished.connect(self._save_haptic_pkl_after_test)
         self.experiment_handler.error_message.connect(self.error_handler)
 
          # NEW: connect pause/resume to handler
@@ -255,6 +256,8 @@ class MainWindow(QMainWindow):
         self.dragPos = event.globalPosition().toPoint()
 
     def closeEvent(self, event):
+        if hasattr(self, "haptic_controller"):
+            self.haptic_controller.stop(wait=True)
         self.close_threads()
         if hasattr(self, "angle_calibrator"):
             self.angle_calibrator.stop()
@@ -616,6 +619,54 @@ class MainWindow(QMainWindow):
                 print(f"Failed to export plot xlsx: {ee}")
         except Exception as e:
             print(f"Failed to save calibrator plot pkl: {e}")
+
+    def _save_haptic_pkl_after_test(self, _results=None):
+        """Stop the TactSleeves and write ``<base>_haptic.pkl`` next to the
+        master .pkl. Cue times are in ``pylsl.local_clock()``, the same clock
+        as the IMU LSL timestamps, so both files line up directly.
+        """
+        ctrl = getattr(self, "haptic_controller", None)
+        base_path = getattr(self, "_last_experiment_save_path", None)
+        if ctrl is None:
+            return
+        try:
+            if ctrl.is_running():
+                ctrl.stop(wait=True)
+            if not ctrl.has_events() or not base_path:
+                return
+            import os
+            base_dir = os.path.dirname(base_path)
+            base_name = os.path.splitext(os.path.basename(base_path))[0]
+            haptic_path = os.path.join(base_dir, f"{base_name}_haptic.pkl")
+            if ctrl.save(haptic_path):
+                ctrl.clear()
+                print(f"Haptic stimulation data saved to {haptic_path}")
+                self.page10_log_box.append(f"Haptic data saved: {haptic_path}")
+        except Exception as e:
+            print(f"Failed to save haptic pkl: {e}")
+
+    def haptic_stop_clicked(self):
+        """Stop the TactSleeves. During a test the cues are kept and saved with
+        the test (``<base>_haptic.pkl``); outside a test they are saved right
+        away as ``haptic-<date>_<time>.pkl`` in the save folder.
+        """
+        ctrl = getattr(self, "haptic_controller", None)
+        if ctrl is None:
+            return
+        ctrl.stop(wait=True)
+        if getattr(self, "_experiment_running", False) or not ctrl.has_events():
+            return
+        try:
+            import os
+            from datetime import datetime
+            folder = self.lineEdit_safe_path.text().strip() or os.getcwd()
+            os.makedirs(folder, exist_ok=True)
+            path = os.path.join(folder, f"haptic-{datetime.now():%Y-%m-%d_%H-%M-%S}.pkl")
+            if ctrl.save(path):
+                ctrl.clear()
+                self.page10_log_box.append(f"Haptic data saved: {path}")
+        except Exception as e:
+            print(f"Failed to save haptic pkl: {e}")
 
     @staticmethod
     def _export_plot_xlsx(plot_pkl_path: str, xlsx_path: str) -> None:

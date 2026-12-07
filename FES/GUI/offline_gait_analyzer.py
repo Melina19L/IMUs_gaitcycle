@@ -384,7 +384,11 @@ def _aminian_gait_events_from_pitch(pitch, timestamps,
     pitch_rate = np.gradient(pitch_in, ts)  # °/s
 
     # 1) Filter the pitch rate (standard Aminian)
-    b, a = butter(2, 15.0/(fs/2), btype="low")
+    # Guard against low/irregular sample rates (e.g. jittery BLE streams):
+    # a 15 Hz cutoff is only valid if it stays below Nyquist (fs/2). When fs
+    # is too low, clamp the cutoff instead of letting butter() raise.
+    cutoff_hz = min(15.0, 0.45 * fs)
+    b, a = butter(2, cutoff_hz/(fs/2), btype="low")
     gyr_f = filtfilt(b, a, pitch_rate)
 
     # 2) Mid-swing peaks

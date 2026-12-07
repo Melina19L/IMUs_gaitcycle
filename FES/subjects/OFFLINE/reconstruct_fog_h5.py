@@ -41,8 +41,9 @@ from stimulator.closed_loop import (
 from stimulator.gait_detection_imu import identify_gait_phases, identify_valleys
 
 # ── CONFIG ─────────────────────────────────────────────────────────────────
-_ROOT = ("/Users/chiaracazzoli/Library/CloudStorage/OneDrive-epfl.ch/"
-         "File di Daniel Leal - Recording sessions/Group_FOG/")
+# Reuses the same local data folder set up for FES/OFFLINE/config.py, rather
+# than duplicating the (large) recordings under FES/subjects/OFFLINE too.
+_ROOT = "/Users/melinalasfargues/Desktop/GitHub/IMUs_gaitcycle/FES/OFFLINE/Group_FOG/"
 # Per-SUBJECT config. Sensor placement can differ per subject, so each carries
 # its own WIMU device map and candidate leg blocks. `leg_blocks` gives the two
 # COMETA blocks per side as an UNORDERED pair -- which is thigh vs shin is
@@ -199,10 +200,14 @@ def fuse(acc_g, gyro_dps, fs):
     """imufusion AHRS (no magnetometer) -> quaternion array (N,4) w,x,y,z."""
     ahrs = imufusion.Ahrs()
     dt = 1.0 / fs
+    # installed imufusion version sets the sample period once instead of
+    # passing delta_time per update, and returns the quaternion as a plain
+    # array from get_quaternion() rather than a .quaternion.wxyz attribute.
+    ahrs.set_sample_period(dt)
     q = np.empty((len(acc_g), 4))
     for i in range(len(acc_g)):
-        ahrs.update_no_magnetometer(gyro_dps[i], acc_g[i], dt)
-        q[i] = ahrs.quaternion.wxyz
+        ahrs.update_no_magnetometer(gyro_dps[i], acc_g[i])
+        q[i] = ahrs.get_quaternion()
     return q
 
 

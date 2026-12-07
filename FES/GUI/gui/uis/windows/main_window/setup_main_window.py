@@ -4230,6 +4230,9 @@ class SetupMainWindow:
         except Exception:
             page10_layout.addWidget(self.page10_test_frame)
 
+        # --- Page 10: Haptic stimulation box (bHaptics TactSleeves), above the live plots ---
+        SetupMainWindow.setup_page10_haptic_panel(self, page10_layout)
+
         # --- Testing logic ---
         TEST_CH = 0  # hard-coded channel to test
 
@@ -7089,6 +7092,128 @@ class SetupMainWindow:
             self.top_right_grip.setGeometry(self.width() - 20, 5, 15, 15)
             self.bottom_left_grip.setGeometry(5, self.height() - 20, 15, 15)
             self.bottom_right_grip.setGeometry(self.width() - 20, self.height() - 20, 15, 15)
+
+    # PAGE 10: HAPTIC STIMULATION (bHaptics TactSleeves)
+    # ///////////////////////////////////////////////////////////////
+    def setup_page10_haptic_panel(self, page10_layout: QVBoxLayout) -> None:
+        """Build the Page 10 box that runs haptic cueing on the TactSleeves.
+
+        Program (asynchronous = alternating left/right, synchronous = both
+        sleeves together), amplitude (0-100), cue frequency and cue duration.
+        The cues run in ``HapticSleeveController`` (stimulator/haptic_sleeves.py);
+        their timestamps are saved to ``<base>_haptic.pkl`` when the test stops
+        (see ``MainWindow._save_haptic_pkl_after_test``).
+        """
+        from stimulator.haptic_sleeves import HapticSleeveController, DEFAULT_FREQUENCY_HZ, DEFAULT_DURATION_MS
+
+        self.haptic_controller = HapticSleeveController()
+
+        self.page10_haptic_frame = QFrame(self.ui.load_pages.page_10)
+        self.page10_haptic_frame.setObjectName("page10_haptic_frame")
+        self.page10_haptic_frame.setStyleSheet(
+            f"QFrame#page10_haptic_frame {{border: 2px solid {self.themes['app_color']['bg_two']}; border-radius: 4px;}}"
+        )
+        haptic_layout = QVBoxLayout(self.page10_haptic_frame)
+        haptic_layout.setContentsMargins(10, 8, 10, 8)
+        haptic_layout.setSpacing(8)
+
+        haptic_title = QLabel("Haptic Stimulation (TactSleeves)")
+        haptic_title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        haptic_title.setStyleSheet("font-size: 14pt; font-weight: 500;")
+
+        # Parameters row: program, amplitude, frequency, duration
+        params_row = QWidget(self.page10_haptic_frame)
+        params_layout = QHBoxLayout(params_row)
+        params_layout.setContentsMargins(0, 0, 0, 0)
+        params_layout.setSpacing(8)
+
+        # Keep a reference to the actions, otherwise Python garbage-collects them
+        self.page10_haptic_mode_actions = [QAction("Asynchronous"), QAction("Synchronous")]
+        self.page10_haptic_mode_dd = SetupMainWindow.create_std_dropdown_btn(
+            self.themes, self.page10_haptic_mode_actions, "Asynchronous"
+        )
+        self.page10_haptic_mode_dd.setMinimumHeight(LINE_HEIGHT)
+        self.page10_haptic_mode_dd.setToolTip("Asynchronous: alternating left/right. Synchronous: both sleeves together.")
+        self.page10_haptic_mode_dd.clicked.connect(self.page10_haptic_mode_dd.showMenu)
+        for _act in self.page10_haptic_mode_actions:
+            _act.triggered.connect(lambda _=False, a=_act: self.page10_haptic_mode_dd.on_action_triggered(a))
+
+        def _haptic_field(text: str, validator) -> PyLineEdit:
+            edit = SetupMainWindow.create_std_line_edit(self.themes, text=text)
+            edit.setMaximumWidth(80)
+            edit.setValidator(validator)
+            edit.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+            return edit
+
+        self.page10_haptic_amplitude = _haptic_field("50", QIntValidator(0, 100, self))
+        self.page10_haptic_frequency = _haptic_field(f"{DEFAULT_FREQUENCY_HZ:g}", QDoubleValidator(0.01, 20.0, 2, self))
+        self.page10_haptic_duration = _haptic_field(str(DEFAULT_DURATION_MS), QIntValidator(1, 5000, self))
+
+        params_layout.addStretch(1)
+        params_layout.addWidget(QLabel("Program"))
+        params_layout.addWidget(self.page10_haptic_mode_dd)
+        for label, edit in (("Amplitude (0-100)", self.page10_haptic_amplitude),
+                            ("Frequency (Hz)", self.page10_haptic_frequency),
+                            ("Duration (ms)", self.page10_haptic_duration)):
+            params_layout.addWidget(QLabel(label))
+            params_layout.addWidget(edit)
+        params_layout.addStretch(1)
+
+        # Buttons row: Start / Stop + cue counter
+        btns_row = QWidget(self.page10_haptic_frame)
+        btns_layout = QHBoxLayout(btns_row)
+        btns_layout.setContentsMargins(0, 0, 0, 0)
+        btns_layout.setSpacing(8)
+        self.page10_haptic_start_btn = SetupMainWindow.create_std_push_btn(self.themes, text="Start Haptic")
+        self.page10_haptic_stop_btn = SetupMainWindow.create_std_push_btn(self.themes, text="Stop Haptic")
+        self.page10_haptic_stop_btn.setEnabled(False)
+        self.page10_haptic_cues_label = QLabel("Cues: 0")
+        btns_layout.addStretch(1)
+        btns_layout.addWidget(self.page10_haptic_start_btn)
+        btns_layout.addWidget(self.page10_haptic_stop_btn)
+        btns_layout.addWidget(self.page10_haptic_cues_label)
+        btns_layout.addStretch(1)
+
+        haptic_layout.addWidget(haptic_title)
+        haptic_layout.addWidget(params_row)
+        haptic_layout.addWidget(btns_row)
+
+        # Insert where the Testing box sits now; the Testing box is later moved to
+        # the Pre-Test page, so this box ends up on Test Execution above the plots.
+        idx = page10_layout.indexOf(self.page10_test_frame)
+        if idx != -1:
+            page10_layout.insertWidget(idx + 1, self.page10_haptic_frame)
+        else:
+            page10_layout.addWidget(self.page10_haptic_frame)
+
+        def _start_haptic():
+            try:
+                mode = "synchronous" if self.page10_haptic_mode_dd.text().strip().lower() == "synchronous" else "asynchronous"
+                amplitude = int(self.page10_haptic_amplitude.text())
+                frequency = float(self.page10_haptic_frequency.text().replace(",", "."))
+                duration = int(self.page10_haptic_duration.text())
+                self.haptic_controller.start(mode, amplitude, frequency, duration)
+            except Exception as e:
+                QMessageBox.warning(self, "Haptic stimulation", f"Cannot start haptic stimulation: {e}")
+                return
+            self.page10_haptic_cues_label.setText("Cues: 0")
+            self.page10_haptic_start_btn.setEnabled(False)
+            self.page10_haptic_stop_btn.setEnabled(True)
+
+        def _on_haptic_running_changed(running: bool):
+            self.page10_haptic_start_btn.setEnabled(not running)
+            self.page10_haptic_stop_btn.setEnabled(running)
+
+        def _log_haptic(msg: str):
+            print(msg)
+            if hasattr(self, "page10_log_box"):
+                self.page10_log_box.append(msg)
+
+        self.page10_haptic_start_btn.clicked.connect(_start_haptic)
+        self.page10_haptic_stop_btn.clicked.connect(self.haptic_stop_clicked)
+        self.haptic_controller.running_changed.connect(_on_haptic_running_changed)
+        self.haptic_controller.cue_count_changed.connect(lambda n: self.page10_haptic_cues_label.setText(f"Cues: {n}"))
+        self.haptic_controller.status.connect(_log_haptic)
 
     # WIDGET CREATE FUNCTIONS
     # ///////////////////////////////////////////////////////////////

@@ -132,6 +132,7 @@ wcwidth
 webcolors
 webencodings
 websocket-client
+# bhaptics-python  # Windows only: haptic TactSleeves (stimulator/haptic_sleeves.py)
 # win_inet_pton
 # winrt-runtime==2.3.0
 # winrt-Windows.Devices.Bluetooth==2.3.0

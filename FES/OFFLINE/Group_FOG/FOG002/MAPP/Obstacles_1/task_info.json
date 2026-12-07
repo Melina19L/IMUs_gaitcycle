@@ -1,0 +1,22 @@
+{
+  "task_name": "Obstacles",
+  "repetition_number": null,
+  "metadata": {
+    "description": "Zig Zag and Obstacle circuit",
+    "expected_repetitions": 10,
+    "attempt_number": 1
+  },
+  "start_time": "2026-03-16T14:46:45.510205",
+  "start_timestamp": 1209343.9587242,
+  "selected_lsl_streams": [
+    "WaveX_EMG",
+    "EmotiBit",
+    "WIMU_MK3",
+    "eegoSports 000313",
+    "WaveX_IMU"
+  ],
+  "selected_cameras": [
+    1,
+    2
+  ]
+}

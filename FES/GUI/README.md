@@ -114,9 +114,20 @@ being picked up without watching the screen.
 You can pause and resume, or stop, at any point. When you stop, the run is written
 to the folder you chose at the start.
 
+### Haptic stimulation (TactSleeves, Windows only)
+
+The **Haptic Stimulation (TactSleeves)** box at the top of the test page drives the
+bHaptics TactSleeves. Install the SDK once (`pip install bhaptics-python`) and keep
+the **bHaptics Player** app running with both sleeves connected (left = device
+index 1, right = device index 2). Choose the program — **Asynchronous** (alternating
+left/right, one cue every 1/frequency s) or **Synchronous** (both sleeves together)
+— enter the **amplitude (0–100)**, and if needed the cue frequency and duration,
+then press **Start Haptic** / **Stop Haptic**. The cue counter shows how many cues
+were delivered. Stopping the test also stops the sleeves.
+
 ## The files a run produces
 
-Stopping a run writes four files, all with the same base name, in your chosen
+Stopping a run writes four files (five with the haptic sleeves), all with the same base name, in your chosen
 folder. They're two pairs — a `.pkl` for Python and a `.xlsx` for Excel — of two
 different things.
 
@@ -126,6 +137,7 @@ different things.
 | `<base>.xlsx` | The same main record, as a spreadsheet. | A quick look without Python (the hip-angle column is mostly empty here — that's normal). |
 | `<base>_plot.pkl` | Knee/ankle/hip angles sampled continuously (~60 Hz) — the data behind the live plots. | Angle work in Python. |
 | `<base>_plot.xlsx` | Those continuous angles as a spreadsheet, over a few sheets: the raw angles, a version resampled onto a uniform time grid, which calibration method each joint used, and the walking window. | Joint-angle / kinematic analysis — reach for this one. |
+| `<base>_haptic.pkl` | Only if the TactSleeves were used: every haptic cue (side, program, amplitude, time). Cue times `lsl_time` use the same clock as the IMU timestamps in `<base>.pkl` (`rom_data[...]["timestamps"]`), so they line up directly; `unix_time` matches `experiment_start_unix`. Haptic runs outside a test are saved as `haptic-<date>_<time>.pkl` in the save folder. | Aligning haptic cues with the IMU data. |
 
 For the whole experiment use `<base>.pkl`; to analyse the joint angles open
 `<base>_plot.xlsx` and use the resampled sheet, where all joints share one time
